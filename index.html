@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hans Aerial — Jasa Sewa Drone Sumatera Barat</title>
+<meta name="description" content="Jasa foto udara dan video sinematik drone di Padang, Solok, dan sekitar Sumatera Barat. Pesan langsung via WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0B0C0E;
+    --charcoal:#1A1C20;
+    --charcoal-2:#232529;
+    --line:rgba(255,255,255,0.09);
+    --line-soft:rgba(255,255,255,0.06);
+    --silver:#D7DAE0;
+    --gray:#9299A3;
+    --gray-dim:#666D77;
+    --white:#F5F6F8;
+    --shadow:0 24px 60px -24px rgba(0,0,0,0.65);
+    --radius-lg:28px;
+    --radius-md:18px;
+    --radius-sm:12px;
+    --radius-pill:999px;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--black);
+    color:var(--white);
+    font-family:'Plus Jakarta Sans', sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--silver); color:var(--black);}
+
+  .wrap{
+    max-width:1160px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--silver);
+    background:var(--line-soft);
+    border:1px solid var(--line);
+    padding:7px 14px;
+    border-radius:var(--radius-pill);
+  }
+  .eyebrow::before{
+    content:"";
+    width:6px; height:6px;
+    border-radius:50%;
+    background:var(--silver);
+    flex-shrink:0;
+  }
+
+  h1,h2,h3{
+    font-family:'Sora', sans-serif;
+    line-height:1.12;
+    letter-spacing:-0.02em;
+    font-weight:700;
+    color:var(--white);
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Plus Jakarta Sans', sans-serif;
+    font-weight:600;
+    font-size:15px;
+    padding:16px 30px;
+    border-radius:var(--radius-pill);
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform 0.25s cubic-bezier(.2,.8,.2,1), box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  }
+  .btn:focus-visible{outline:2px solid var(--silver); outline-offset:3px;}
+
+  .btn-primary{
+    background:var(--white);
+    color:var(--black);
+    box-shadow:0 14px 30px -12px rgba(0,0,0,0.55);
+  }
+  .btn-primary:hover{ transform:translateY(-3px); box-shadow:0 20px 36px -14px rgba(0,0,0,0.65); background:var(--silver); }
+
+  .btn-outline{
+    background:transparent;
+    border-color:var(--line);
+    color:var(--white);
+  }
+  .btn-outline:hover{ border-color:var(--silver); transform:translateY(-3px); }
+
+  .btn-sm{padding:11px 20px; font-size:13.5px;}
+  .btn svg{width:18px; height:18px; flex-shrink:0;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    padding:22px 0;
+    transition:padding 0.3s ease;
+  }
+  header .wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:rgba(11,12,14,0);
+    border-radius:var(--radius-pill);
+    padding:8px 8px 8px 22px;
+    transition:background 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease;
+    border:1px solid transparent;
+  }
+  header.scrolled .wrap{
+    background:rgba(20,21,24,0.75);
+    backdrop-filter:blur(14px);
+    box-shadow:0 10px 30px -14px rgba(0,0,0,0.6);
+    border-color:var(--line);
+  }
+  .logo{
+    font-family:'Sora', sans-serif;
+    font-weight:700;
+    font-size:17px;
+    letter-spacing:-0.01em;
+    color:var(--white);
+    display:flex;
+    align-items:center;
+    gap:9px;
+  }
+  .logo-mark{
+    width:30px; height:30px;
+    border-radius:9px;
+    background:var(--white);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .logo-mark svg{width:16px; height:16px; color:var(--black);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:168px 0 100px;
+    overflow:hidden;
+  }
+  .hero-glow{
+    position:absolute;
+    top:-220px; right:-160px;
+    width:640px; height:640px;
+    background:radial-gradient(circle, rgba(255,255,255,0.07), transparent 70%);
+    border-radius:50%;
+    pointer-events:none;
+  }
+  .hero-glow.two{
+    top:220px; left:-220px; right:auto;
+    width:480px; height:480px;
+    background:radial-gradient(circle, rgba(255,255,255,0.05), transparent 70%);
+  }
+  .hero .wrap{position:relative; z-index:2;}
+  .hero-inner{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:50px;
+    align-items:center;
+  }
+
+  h1.brand{
+    font-size:clamp(40px, 5.6vw, 68px);
+    color:var(--white);
+    max-width:600px;
+  }
+  h1.brand .accent{color:var(--gray);}
+
+  .hero-sub{
+    margin-top:22px;
+    max-width:460px;
+    color:var(--gray);
+    font-size:17px;
+  }
+
+  .hero-cta{
+    margin-top:36px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+
+  .hero-stats{
+    margin-top:56px;
+    display:flex;
+    gap:34px;
+    flex-wrap:wrap;
+  }
+  .hero-stats div strong{
+    display:block;
+    font-family:'Sora', sans-serif;
+    font-size:26px;
+    color:var(--white);
+  }
+  .hero-stats div span{
+    font-size:13px;
+    color:var(--gray-dim);
+  }
+
+  /* Hero visual card */
+  .hero-card{
+    background:var(--charcoal);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    padding:26px;
+    box-shadow:var(--shadow);
+  }
+  .hero-card-frame{
+    aspect-ratio:4/5;
+    border-radius:var(--radius-md);
+    background:linear-gradient(155deg, #101114 0%, #1E2024 55%, #2B2E33 100%);
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    align-items:flex-end;
+    padding:22px;
+  }
+  .hero-card-frame svg.terrain{
+    position:absolute; inset:0; width:100%; height:100%; opacity:0.5;
+  }
+  .hero-card-badge{
+    position:relative;
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:var(--radius-sm);
+    padding:14px 16px;
+    width:100%;
+    color:var(--white);
+  }
+  .hero-card-badge .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.1em;
+    color:var(--silver);
+    text-transform:uppercase;
+  }
+  .hero-card-badge .val{
+    font-family:'Sora', sans-serif;
+    font-size:15px;
+    margin-top:4px;
+  }
+  .hero-card-row{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:16px;
+  }
+  .hero-card-row .chip{
+    flex:1;
+    background:rgba(255,255,255,0.04);
+    border-radius:var(--radius-sm);
+    padding:12px 14px;
+  }
+  .hero-card-row .chip .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.08em;
+    color:var(--gray-dim);
+    text-transform:uppercase;
+  }
+  .hero-card-row .chip .val{
+    font-family:'Sora', sans-serif;
+    font-size:14px;
+    color:var(--white);
+    margin-top:4px;
+  }
+
+  /* ---------- Section shared ---------- */
+  section{padding:100px 0;}
+  .section-head{
+    max-width:600px;
+    margin-bottom:54px;
+  }
+  .section-head h2{
+    font-size:clamp(28px, 4vw, 42px);
+    margin-top:16px;
+  }
+  .section-head p{
+    margin-top:16px;
+    color:var(--gray);
+    font-size:16px;
+    max-width:500px;
+  }
+  .section-head.center{
+    margin-left:auto; margin-right:auto;
+    text-align:center;
+  }
+
+  .panel{background:var(--charcoal); border:1px solid var(--line); border-radius:var(--radius-lg); margin:0 20px; }
+  .panel .wrap{max-width:1120px;}
+
+  /* ---------- Services ---------- */
+  .services-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+  }
+  .service-card{
+    background:var(--charcoal);
+    border:1px solid var(--line);
+    border-radius:var(--radius-lg);
+    padding:38px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    transition:transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .service-card:hover{
+    transform:translateY(-6px);
+    box-shadow:var(--shadow);
+    border-color:rgba(255,255,255,0.18);
+  }
+  .service-icon{
+    width:54px; height:54px;
+    border-radius:var(--radius-sm);
+    background:var(--charcoal-2);
+    color:var(--silver);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .service-icon svg{width:26px; height:26px;}
+  .service-card h3{
+    font-size:22px;
+  }
+  .service-card p{
+    color:var(--gray);
+    font-size:15px;
+    flex-grow:1;
+  }
+  .service-card .btn{align-self:flex-start; margin-top:6px;}
+
+  /* ---------- Coverage / map ---------- */
+  .coverage-layout{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:56px;
+    align-items:center;
+    padding:80px 40px;
+  }
+  .coverage-list{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    margin-top:26px;
+  }
+  .coverage-list li{
+    list-style:none;
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:16px 0;
+    border-bottom:1px solid var(--line);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--silver);
+  }
+  .coverage-list li:first-child{border-top:1px solid var(--line);}
+  .coverage-list li b{
+    font-family:'Sora', sans-serif;
+    font-weight:600;
+    font-size:16px;
+    color:var(--white);
+  }
+  .map-box{
+    background:rgba(255,255,255,0.03);
+    border:1px solid var(--line);
+    border-radius:var(--radius-md);
+    padding:20px;
+  }
+  .flight-line{
+    stroke-dasharray:6 6;
+    animation:flow 18s linear infinite;
+  }
+  @keyframes flow{ to{ stroke-dashoffset:-240; } }
+
+  /* ---------- Why us ---------- */
+  .why-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:20px;
+  }
+  .why-card{
+    background:var(--charcoal);
+    border:1px solid var(--line);
+    border-radius:var(--radius-md);
+    padding:30px 24px;
+    transition:transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .why-card:hover{ transform:translateY(-5px); box-shadow:var(--shadow); border-color:rgba(255,255,255,0.18); }
+  .why-card .why-icon{
+    width:42px; height:42px;
+    border-radius:var(--radius-sm);
+    background:var(--charcoal-2);
+    color:var(--silver);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:18px;
+  }
+  .why-card .why-icon svg{width:20px; height:20px;}
+  .why-card h3{font-size:16px; margin-bottom:8px;}
+  .why-card p{font-size:13.5px; color:var(--gray);}
+
+  /* ---------- Closing CTA ---------- */
+  .closing{
+    text-align:center;
+    padding:70px 40px 90px;
+  }
+  .closing .eyebrow{margin-bottom:6px;}
+  .closing h2{
+    color:var(--white);
+    font-size:clamp(30px, 4.6vw, 48px);
+    margin:16px auto 18px;
+    max-width:600px;
+  }
+  .closing p{color:var(--gray); max-width:460px; margin:0 auto 36px; font-size:16px;}
+  .closing .hero-cta{justify-content:center;}
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding:70px 0 34px;
+  }
+  .footer-grid{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:34px;
+    padding-bottom:36px;
+    border-bottom:1px solid var(--line);
+  }
+  .footer-brand{
+    color:var(--white);
+    font-family:'Sora', sans-serif;
+    font-weight:700;
+    font-size:18px;
+    display:flex; align-items:center; gap:9px;
+  }
+  .footer-col h4{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--silver);
+    margin-bottom:14px;
+  }
+  .footer-col p, .footer-col a{font-size:14px; display:block; margin-bottom:8px; color:var(--gray);}
+  .footer-col a:hover{color:var(--white);}
+  .footer-bottom{
+    padding-top:24px;
+    font-size:12.5px;
+    color:var(--gray-dim);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity 0.7s ease, transform 0.7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1; transform:none; transition:none;}
+    .flight-line{animation:none;}
+    .btn:hover, .service-card:hover, .why-card:hover{transform:none;}
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-card{max-width:420px;}
+    .services-grid{grid-template-columns:1fr;}
+    .coverage-layout{grid-template-columns:1fr; padding:60px 24px;}
+    .why-grid{grid-template-columns:1fr 1fr;}
+    .footer-grid{flex-direction:column;}
+    .panel{margin:0 12px;}
+  }
+  @media (max-width:520px){
+    .why-grid{grid-template-columns:1fr;}
+    section{padding:70px 0;}
+    .hero{padding-top:130px;}
+    header{padding:14px 0;}
+    header .wrap{padding:8px 8px 8px 16px;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <div class="logo">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7"/><circle cx="12" cy="13" r="2.6"/></svg>
+      </span>
+      Hans Aerial
+    </div>
+    <a class="btn btn-primary btn-sm" href="https://wa.me/6282351844011?text=Halo%20Hans%20Aerial%2C%20saya%20ingin%20bertanya%20tentang%20jasa%20sewa%20drone." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C10 9 9.3 7.3 9 6.6c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4C6.6 6.9 6 7.5 6 8.7c0 1.2.9 2.4 1 2.5.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.3L2 22l4.8-1.5C8.4 21.5 10.1 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.7 0-3.3-.5-4.6-1.3l-.3-.2-3.1.9.9-3-.2-.3C4 14.7 3.5 13.4 3.5 12c0-4.7 3.8-8.5 8.5-8.5s8.5 3.8 8.5 8.5-3.8 8.5-8.5 8.5z"/></svg>
+      Chat WhatsApp
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow two"></div>
+  <div class="wrap">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">Jasa Sewa Drone · Sumatera Barat</div>
+        <h1 class="brand">Sudut pandang baru dari <span class="accent">langit Sumatera Barat</span></h1>
+        <p class="hero-sub">Foto udara dan video sinematik drone untuk bisnis, acara, dan properti Anda — melayani Padang, Solok, dan sekitarnya.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://wa.me/6282351844011?text=Halo%20Hans%20Aerial%2C%20saya%20ingin%20bertanya%20tentang%20jasa%20sewa%20drone." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C10 9 9.3 7.3 9 6.6c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4C6.6 6.9 6 7.5 6 8.7c0 1.2.9 2.4 1 2.5.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.3L2 22l4.8-1.5C8.4 21.5 10.1 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.7 0-3.3-.5-4.6-1.3l-.3-.2-3.1.9.9-3-.2-.3C4 14.7 3.5 13.4 3.5 12c0-4.7 3.8-8.5 8.5-8.5s8.5 3.8 8.5 8.5-3.8 8.5-8.5 8.5z"/></svg>
+            Pesan via WhatsApp
+          </a>
+          <a class="btn btn-outline" href="#layanan">Lihat layanan</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>Padang</strong><span>Basis operasional</span></div>
+          <div><strong>Solok</strong><span>Area layanan</span></div>
+          <div><strong>Sumbar</strong><span>Cakupan lebih luas</span></div>
+        </div>
+      </div>
+
+      <div class="hero-card reveal">
+        <div class="hero-card-frame">
+          <svg class="terrain" viewBox="0 0 400 500" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="#D7DAE0" stroke-width="1">
+              <path d="M-20,380 Q120,320 200,360 T420,340" opacity="0.35"/>
+              <path d="M-20,430 Q140,380 220,410 T420,390" opacity="0.22"/>
+              <path d="M-20,100 Q140,40 220,80 T420,60" opacity="0.2"/>
+            </g>
+          </svg>
+          <div class="hero-card-badge">
+            <div class="label">Live Status</div>
+            <div class="val">Siap terbang &amp; melayani pemesanan</div>
+            <div class="hero-card-row">
+              <div class="chip">
+                <div class="label">Layanan</div>
+                <div class="val">Foto &amp; Video</div>
+              </div>
+              <div class="chip">
+                <div class="label">Respon</div>
+                <div class="val">Via WhatsApp</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="layanan">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Layanan</div>
+      <h2>Dua sudut pandang, satu langit</h2>
+      <p>Setiap layanan dikerjakan langsung oleh pilot Hans Aerial, dari pengambilan gambar hingga hasil akhir siap pakai.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><circle cx="12" cy="13.5" r="3.2"/></svg>
+        </div>
+        <h3>Foto Udara</h3>
+        <p>Foto resolusi tinggi dari sudut pandang udara untuk dokumentasi properti, lahan, acara, hingga promosi bisnis. Hasil tajam dan siap dipakai untuk media sosial maupun cetak.</p>
+        <a class="btn btn-outline" href="https://wa.me/6282351844011?text=Halo%20Hans%20Aerial%2C%20saya%20tertarik%20dengan%20layanan%20Foto%20Udara.%20Bisa%20info%20lebih%20lanjut%3F" target="_blank" rel="noopener">Pesan Foto Udara</a>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="6" width="14" height="12" rx="2"/><path d="M16.5 10l5-2.5v9L16.5 14"/></svg>
+        </div>
+        <h3>Video Sinematik Drone</h3>
+        <p>Rekaman video dengan pergerakan halus dan sudut pandang sinematik. Cocok untuk pernikahan, liputan acara, hingga konten promosi bisnis dan pariwisata.</p>
+        <a class="btn btn-outline" href="https://wa.me/6282351844011?text=Halo%20Hans%20Aerial%2C%20saya%20tertarik%20dengan%20layanan%20Video%20Sinematik%20Drone.%20Bisa%20info%20lebih%20lanjut%3F" target="_blank" rel="noopener">Pesan Video Sinematik</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="panel reveal">
+      <div class="coverage-layout">
+        <div>
+          <div class="eyebrow">Area Operasional</div>
+          <h2 style="margin-top:16px; font-size:clamp(26px,3.6vw,38px);">Terbang di langit Sumatera Barat</h2>
+          <p style="margin-top:14px; color:var(--gray); max-width:420px; font-size:15px;">Hans Aerial melayani pengambilan foto dan video drone di Padang, Solok, dan wilayah sekitar Sumatera Barat. Area di luar cakupan ini tetap bisa ditanyakan langsung lewat WhatsApp.</p>
+
+          <ul class="coverage-list">
+            <li><b>Padang</b><span>-0.9471, 100.4172</span></li>
+            <li><b>Solok</b><span>-0.7900, 100.6510</span></li>
+            <li><b>Sumatera Barat</b><span>coverage area</span></li>
+          </ul>
+        </div>
+
+        <div class="map-box">
+          <svg viewBox="0 0 420 380" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="#D7DAE0" stroke-width="1" opacity="0.18" fill="none">
+              <path d="M20,60 Q210,10 400,70"/>
+              <path d="M20,140 Q210,90 400,150"/>
+              <path d="M20,220 Q210,170 400,230"/>
+              <path d="M20,300 Q210,250 400,310"/>
+            </g>
+            <line class="flight-line" x1="150" y1="90" x2="260" y2="240" stroke="#D7DAE0" stroke-width="1.5"/>
+            <line class="flight-line" x1="260" y1="240" x2="330" y2="150" stroke="#D7DAE0" stroke-width="1.5"/>
+
+            <circle cx="150" cy="90" r="5" fill="#F5F6F8"/>
+            <text x="162" y="86" fill="#F5F6F8" font-family="IBM Plex Mono, monospace" font-size="11">PADANG</text>
+
+            <circle cx="260" cy="240" r="5" fill="#F5F6F8"/>
+            <text x="272" y="236" fill="#F5F6F8" font-family="IBM Plex Mono, monospace" font-size="11">SOLOK</text>
+
+            <circle cx="330" cy="150" r="4" fill="#9299A3"/>
+            <text x="342" y="146" fill="#9299A3" font-family="IBM Plex Mono, monospace" font-size="10">SUMBAR</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Kenapa Hans Aerial</div>
+      <h2>Terbang dengan tenang, hasil terjamin</h2>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z"/></svg></div>
+        <h3>Pilot berpengalaman</h3>
+        <p>Setiap sesi ditangani langsung oleh pilot yang terbiasa membaca kondisi lapangan dan cuaca Sumatera Barat.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></svg></div>
+        <h3>Hasil cepat</h3>
+        <p>File foto dan video diproses dan dikirim tanpa menunggu lama, siap dipakai sesuai kebutuhan Anda.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.2"/></svg></div>
+        <h3>Gambar stabil</h3>
+        <p>Perangkat drone terawat dengan gimbal stabil, menghasilkan gambar halus tanpa guncangan.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.5 8.5 0 1 1-4-7.2"/><path d="M21 3v6h-6"/></svg></div>
+        <h3>Respon cepat</h3>
+        <p>Semua pertanyaan dan pemesanan dijawab langsung lewat WhatsApp Business, tanpa proses berbelit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div class="panel reveal">
+      <div class="closing">
+        <div class="eyebrow">Mulai Sekarang</div>
+        <h2>Siap ambil gambar dari atas?</h2>
+        <p>Chat langsung ke WhatsApp Business Hans Aerial untuk konsultasi kebutuhan, jadwal, dan pembayaran.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://wa.me/6282351844011?text=Halo%20Hans%20Aerial%2C%20saya%20ingin%20memesan%20jasa%20sewa%20drone." target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.1.2-.3.3-.4.1-.2 0-.4 0-.5C10 9 9.3 7.3 9 6.6c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4C6.6 6.9 6 7.5 6 8.7c0 1.2.9 2.4 1 2.5.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.7-.7 1.9-1.3.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.7 1.5 5.3L2 22l4.8-1.5C8.4 21.5 10.1 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.7 0-3.3-.5-4.6-1.3l-.3-.2-3.1.9.9-3-.2-.3C4 14.7 3.5 13.4 3.5 12c0-4.7 3.8-8.5 8.5-8.5s8.5 3.8 8.5 8.5-3.8 8.5-8.5 8.5z"/></svg>
+            Chat 0823-5184-4011
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="logo-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7"/><circle cx="12" cy="13" r="2.6"/></svg>
+          </span>
+          Hans Aerial
+        </div>
+        <p style="margin-top:12px; max-width:260px; font-size:14px; color:var(--gray);">Jasa foto udara dan video sinematik drone di Sumatera Barat.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Kontak</h4>
+        <a href="https://wa.me/6282351844011" target="_blank" rel="noopener">WhatsApp: 0823-5184-4011</a>
+      </div>
+      <div class="footer-col">
+        <h4>Area Layanan</h4>
+        <p>Padang</p>
+        <p>Solok</p>
+        <p>Sekitar Sumatera Barat</p>
+      </div>
+      <div class="footer-col">
+        <h4>Layanan</h4>
+        <a href="#layanan">Foto Udara</a>
+        <a href="#layanan">Video Sinematik Drone</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Hans Aerial. Semua hak dilindungi.</span>
+      <span>Dibuat untuk terbang di langit Sumatera Barat.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 30) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
